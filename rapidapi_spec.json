@@ -1,4 +1,4 @@
-﻿{
+{
   "openapi": "3.0.3",
   "info": {
     "title": "World Football API",
@@ -34,7 +34,9 @@
             "name": "continent",
             "in": "query",
             "required": false,
-            "schema": { "type": "string" },
+            "schema": {
+              "type": "string"
+            },
             "description": "Kıtaya göre filtrele (Europe, Asia, Africa, etc.)"
           }
         ],
@@ -53,12 +55,18 @@
             "name": "id",
             "in": "path",
             "required": true,
-            "schema": { "type": "integer" }
+            "schema": {
+              "type": "integer"
+            }
           }
         ],
         "responses": {
-          "200": { "description": "Lig bilgisi" },
-          "404": { "description": "Bulunamadı" }
+          "200": {
+            "description": "Lig bilgisi"
+          },
+          "404": {
+            "description": "Bulunamadı"
+          }
         }
       }
     },
@@ -70,12 +78,16 @@
             "name": "id",
             "in": "path",
             "required": true,
-            "schema": { "type": "integer" },
+            "schema": {
+              "type": "integer"
+            },
             "description": "Lig ID"
           }
         ],
         "responses": {
-          "200": { "description": "Puan durumu" }
+          "200": {
+            "description": "Puan durumu"
+          }
         }
       }
     },
@@ -83,7 +95,9 @@
       "get": {
         "summary": "Tüm takımlar",
         "responses": {
-          "200": { "description": "Takım listesi" }
+          "200": {
+            "description": "Takım listesi"
+          }
         }
       }
     },
@@ -95,11 +109,15 @@
             "name": "id",
             "in": "path",
             "required": true,
-            "schema": { "type": "integer" }
+            "schema": {
+              "type": "integer"
+            }
           }
         ],
         "responses": {
-          "200": { "description": "Takım bilgisi" }
+          "200": {
+            "description": "Takım bilgisi"
+          }
         }
       }
     },
@@ -111,17 +129,24 @@
             "name": "id",
             "in": "path",
             "required": true,
-            "schema": { "type": "integer" }
+            "schema": {
+              "type": "integer"
+            }
           },
           {
             "name": "limit",
             "in": "query",
             "required": false,
-            "schema": { "type": "integer", "default": 10 }
+            "schema": {
+              "type": "integer",
+              "default": 10
+            }
           }
         ],
         "responses": {
-          "200": { "description": "Form verisi (W/D/L)" }
+          "200": {
+            "description": "Form verisi (W/D/L)"
+          }
         }
       }
     },
@@ -133,47 +158,71 @@
             "name": "league_id",
             "in": "query",
             "required": false,
-            "schema": { "type": "integer" }
+            "schema": {
+              "type": "integer"
+            }
           },
           {
             "name": "team_id",
             "in": "query",
             "required": false,
-            "schema": { "type": "integer" }
+            "schema": {
+              "type": "integer"
+            }
           },
           {
             "name": "status",
             "in": "query",
             "required": false,
-            "schema": { "type": "string", "enum": ["scheduled", "live", "finished"] }
+            "schema": {
+              "type": "string",
+              "enum": [
+                "scheduled",
+                "live",
+                "finished"
+              ]
+            }
           },
           {
             "name": "season",
             "in": "query",
             "required": false,
-            "schema": { "type": "string" }
+            "schema": {
+              "type": "string"
+            }
           },
           {
             "name": "date_from",
             "in": "query",
             "required": false,
-            "schema": { "type": "string", "format": "date" }
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
           },
           {
             "name": "date_to",
             "in": "query",
             "required": false,
-            "schema": { "type": "string", "format": "date" }
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
           },
           {
             "name": "limit",
             "in": "query",
             "required": false,
-            "schema": { "type": "integer", "default": 50 }
+            "schema": {
+              "type": "integer",
+              "default": 50
+            }
           }
         ],
         "responses": {
-          "200": { "description": "Maç listesi" }
+          "200": {
+            "description": "Maç listesi"
+          }
         }
       }
     },
@@ -185,17 +234,24 @@
             "name": "league_id",
             "in": "query",
             "required": false,
-            "schema": { "type": "integer" }
+            "schema": {
+              "type": "integer"
+            }
           },
           {
             "name": "limit",
             "in": "query",
             "required": false,
-            "schema": { "type": "integer", "default": 20 }
+            "schema": {
+              "type": "integer",
+              "default": 20
+            }
           }
         ],
         "responses": {
-          "200": { "description": "Yaklaşan maçlar" }
+          "200": {
+            "description": "Yaklaşan maçlar"
+          }
         }
       }
     },
@@ -203,7 +259,9 @@
       "get": {
         "summary": "Canlı maçlar",
         "responses": {
-          "200": { "description": "Canlı maçlar" }
+          "200": {
+            "description": "Canlı maçlar"
+          }
         }
       }
     },
@@ -215,11 +273,15 @@
             "name": "id",
             "in": "path",
             "required": true,
-            "schema": { "type": "integer" }
+            "schema": {
+              "type": "integer"
+            }
           }
         ],
         "responses": {
-          "200": { "description": "Maç bilgisi" }
+          "200": {
+            "description": "Maç bilgisi"
+          }
         }
       }
     },
@@ -231,24 +293,33 @@
             "name": "id",
             "in": "path",
             "required": true,
-            "schema": { "type": "integer" },
+            "schema": {
+              "type": "integer"
+            },
             "description": "Lig ID"
           },
           {
             "name": "season",
             "in": "query",
             "required": false,
-            "schema": { "type": "string" }
+            "schema": {
+              "type": "string"
+            }
           },
           {
             "name": "limit",
             "in": "query",
             "required": false,
-            "schema": { "type": "integer", "default": 20 }
+            "schema": {
+              "type": "integer",
+              "default": 20
+            }
           }
         ],
         "responses": {
-          "200": { "description": "Gol kralları" }
+          "200": {
+            "description": "Gol kralları"
+          }
         }
       }
     },
@@ -260,17 +331,23 @@
             "name": "team1",
             "in": "path",
             "required": true,
-            "schema": { "type": "integer" }
+            "schema": {
+              "type": "integer"
+            }
           },
           {
             "name": "team2",
             "in": "path",
             "required": true,
-            "schema": { "type": "integer" }
+            "schema": {
+              "type": "integer"
+            }
           }
         ],
         "responses": {
-          "200": { "description": "Head-to-head sonuçları" }
+          "200": {
+            "description": "Head-to-head sonuçları"
+          }
         }
       }
     },
@@ -282,11 +359,15 @@
             "name": "q",
             "in": "query",
             "required": true,
-            "schema": { "type": "string" }
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
-          "200": { "description": "Arama sonuçları" }
+          "200": {
+            "description": "Arama sonuçları"
+          }
         }
       }
     },
@@ -294,7 +375,9 @@
       "post": {
         "summary": "TheSportsDB'den verileri senkronize et (ücretsiz)",
         "responses": {
-          "200": { "description": "Senkronizasyon başladı" }
+          "200": {
+            "description": "Senkronizasyon başladı"
+          }
         }
       }
     }
