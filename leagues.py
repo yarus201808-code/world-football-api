@@ -1,0 +1,70 @@
+LEAGUES = {
+    # Europe - Major Leagues
+    "GB1": {"name": "Premier League", "country": "England", "continent": "Europe", "type": "league"},
+    "ES1": {"name": "LaLiga", "country": "Spain", "continent": "Europe", "type": "league"},
+    "IT1": {"name": "Serie A", "country": "Italy", "continent": "Europe", "type": "league"},
+    "L1":  {"name": "Bundesliga", "country": "Germany", "continent": "Europe", "type": "league"},
+    "FR1": {"name": "Ligue 1", "country": "France", "continent": "Europe", "type": "league"},
+    "SC1": {"name": "Scottish Premiership", "country": "Scotland", "continent": "Europe", "type": "league"},
+    "PO1": {"name": "Liga Portugal", "country": "Portugal", "continent": "Europe", "type": "league"},
+    "NL1": {"name": "Eredivisie", "country": "Netherlands", "continent": "Europe", "type": "league"},
+    "BE1": {"name": "Jupiler Pro League", "country": "Belgium", "continent": "Europe", "type": "league"},
+    "TR1": {"name": "Süper Lig", "country": "Turkey", "continent": "Europe", "type": "league"},
+    "GR1": {"name": "Super League 1", "country": "Greece", "continent": "Europe", "type": "league"},
+    "KR1": {"name": "SuperSport HNL", "country": "Croatia", "continent": "Europe", "type": "league"},
+    "SE1": {"name": "Allsvenskan", "country": "Sweden", "continent": "Europe", "type": "league"},
+    "SER1":{"name": "Super liga Srbije", "country": "Serbia", "continent": "Europe", "type": "league"},
+    "AUT1":{"name": "Bundesliga", "country": "Austria", "continent": "Europe", "type": "league"},
+    "SUI1":{"name": "Super League", "country": "Switzerland", "continent": "Europe", "type": "league"},
+    "RUS1":{"name": "Premier Liga", "country": "Russia", "continent": "Europe", "type": "league"},
+    "UKR1":{"name": "Premier League", "country": "Ukraine", "continent": "Europe", "type": "league"},
+    "CZE1":{"name": "Chance Liga", "country": "Czech Republic", "continent": "Europe", "type": "league"},
+    "POL1":{"name": "PKO Ekstraklasa", "country": "Poland", "continent": "Europe", "type": "league"},
+    "DEN1":{"name": "Superliga", "country": "Denmark", "continent": "Europe", "type": "league"},
+    "NOR1":{"name": "Eliteserien", "country": "Norway", "continent": "Europe", "type": "league"},
+    "FIN1":{"name": "Veikkausliiga", "country": "Finland", "continent": "Europe", "type": "league"},
+
+    # America
+    "MLS1":{"name": "MLS", "country": "USA", "continent": "North America", "type": "league"},
+    "MEXA":{"name": "Liga MX", "country": "Mexico", "continent": "North America", "type": "league"},
+    "BRA1":{"name": "Série A", "country": "Brazil", "continent": "South America", "type": "league"},
+    "ARGC":{"name": "Torneo Clausura", "country": "Argentina", "continent": "South America", "type": "league"},
+    "LIB1":{"name": "Primera División", "country": "Chile", "continent": "South America", "type": "league"},
+
+    # Asia
+    "SA1": {"name": "Saudi Pro League", "country": "Saudi Arabia", "continent": "Asia", "type": "league"},
+    "JAP1":{"name": "J1 League", "country": "Japan", "continent": "Asia", "type": "league"},
+    "KOR1":{"name": "K League 1", "country": "South Korea", "continent": "Asia", "type": "league"},
+    "IRN1":{"name": "Persian Gulf League", "country": "Iran", "continent": "Asia", "type": "league"},
+    "UAE1":{"name": "UAE Pro League", "country": "UAE", "continent": "Asia", "type": "league"},
+    "QSL": {"name": "Stars League", "country": "Qatar", "continent": "Asia", "type": "league"},
+    "IN1L":{"name": "Super League", "country": "India", "continent": "Asia", "type": "league"},
+    "CHN1":{"name": "Super League", "country": "China", "continent": "Asia", "type": "league"},
+
+    # Africa
+    "EGY1":{"name": "Premier League", "country": "Egypt", "continent": "Africa", "type": "league"},
+    "MAR1":{"name": "Botola Pro", "country": "Morocco", "continent": "Africa", "type": "league"},
+    "TUN1":{"name": "Ligue 1", "country": "Tunisia", "continent": "Africa", "type": "league"},
+    "SFA1":{"name": "Betway Premiership", "country": "South Africa", "continent": "Africa", "type": "league"},
+    "NGA1":{"name": "Premier League", "country": "Nigeria", "continent": "Africa", "type": "league"},
+
+    # Oceania
+    "AUS1":{"name": "A-League Men", "country": "Australia", "continent": "Oceania", "type": "league"},
+
+    # === CUPS & TOURNAMENTS ===
+    "CL":  {"name": "UEFA Champions League", "country": "Europe", "continent": "Europe", "type": "tournament"},
+    "EL":  {"name": "UEFA Europa League", "country": "Europe", "continent": "Europe", "type": "tournament"},
+    "EC":  {"name": "UEFA Conference League", "country": "Europe", "continent": "Europe", "type": "tournament"},
+    "FAC": {"name": "FA Cup", "country": "England", "continent": "Europe", "type": "cup"},
+    "EFLC":{"name": "EFL Cup", "country": "England", "continent": "Europe", "type": "cup"},
+    "DFB": {"name": "DFB-Pokal", "country": "Germany", "continent": "Europe", "type": "cup"},
+    "CIT": {"name": "Coppa Italia", "country": "Italy", "continent": "Europe", "type": "cup"},
+    "CR":  {"name": "Copa del Rey", "country": "Spain", "continent": "Europe", "type": "cup"},
+    "CF":  {"name": "Coupe de France", "country": "France", "continent": "Europe", "type": "cup"},
+    "TRK": {"name": "Ziraat Türkiye Kupası", "country": "Turkey", "continent": "Europe", "type": "cup"},
+    "TRS": {"name": "TFF Süper Kupa", "country": "Turkey", "continent": "Europe", "type": "cup"},
+    "TDP": {"name": "Taça de Portugal", "country": "Portugal", "continent": "Europe", "type": "cup"},
+    "KNV": {"name": "KNVB Cup", "country": "Netherlands", "continent": "Europe", "type": "cup"},
+    "BEB": {"name": "Belgian Cup", "country": "Belgium", "continent": "Europe", "type": "cup"},
+    "SCS": {"name": "Scottish Cup", "country": "Scotland", "continent": "Europe", "type": "cup"},
+}

@@ -1,0 +1,71 @@
+{
+  "info": {
+    "name": "World Football API",
+    "description": "Tüm dünya liglerini, kupalarını ve maçlarını kapsayan futbol API'si",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Leagues",
+      "item": [
+        { "name": "All Leagues", "request": { "method": "GET", "url": "{{base_url}}/leagues" } },
+        { "name": "Leagues by Continent", "request": { "method": "GET", "url": "{{base_url}}/leagues?continent=Europe" } },
+        { "name": "League Detail", "request": { "method": "GET", "url": "{{base_url}}/leagues/1" } }
+      ]
+    },
+    {
+      "name": "Standings",
+      "item": [
+        { "name": "League Standings", "request": { "method": "GET", "url": "{{base_url}}/standings/1" } }
+      ]
+    },
+    {
+      "name": "Teams",
+      "item": [
+        { "name": "All Teams", "request": { "method": "GET", "url": "{{base_url}}/teams" } },
+        { "name": "Team Detail", "request": { "method": "GET", "url": "{{base_url}}/teams/1" } },
+        { "name": "Team Form", "request": { "method": "GET", "url": "{{base_url}}/teams/1/form" } }
+      ]
+    },
+    {
+      "name": "Matches",
+      "item": [
+        { "name": "All Matches", "request": { "method": "GET", "url": "{{base_url}}/matches" } },
+        { "name": "Upcoming Matches", "request": { "method": "GET", "url": "{{base_url}}/matches/upcoming" } },
+        { "name": "Live Matches", "request": { "method": "GET", "url": "{{base_url}}/matches/live" } },
+        { "name": "Match Detail", "request": { "method": "GET", "url": "{{base_url}}/matches/1" } },
+        { "name": "Matches by League", "request": { "method": "GET", "url": "{{base_url}}/matches?league_id=1" } },
+        { "name": "Matches by Team", "request": { "method": "GET", "url": "{{base_url}}/matches?team_id=1" } },
+        { "name": "Matches by Date", "request": { "method": "GET", "url": "{{base_url}}/matches?date_from=2025-01-01&date_to=2025-12-31" } }
+      ]
+    },
+    {
+      "name": "Top Scorers",
+      "item": [
+        { "name": "Top Scorers", "request": { "method": "GET", "url": "{{base_url}}/top-scorers/1" } }
+      ]
+    },
+    {
+      "name": "Head to Head",
+      "item": [
+        { "name": "Head to Head", "request": { "method": "GET", "url": "{{base_url}}/head-to-head/1/2" } }
+      ]
+    },
+    {
+      "name": "Search",
+      "item": [
+        { "name": "Search", "request": { "method": "GET", "url": "{{base_url}}/search?q=arsenal" } }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        { "name": "Refresh Data", "request": { "method": "POST", "url": "{{base_url}}/refresh" } },
+        { "name": "Enrich Teams", "request": { "method": "POST", "url": "{{base_url}}/enrich-teams" } }
+      ]
+    }
+  ],
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000", "type": "string" }
+  ]
+}
