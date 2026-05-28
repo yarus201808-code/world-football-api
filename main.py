@@ -14,6 +14,7 @@ from apifootball import update_all_from_apifootball
 from contextlib import asynccontextmanager
 from typing import Optional
 from datetime import date, timedelta
+from fastapi import BackgroundTasks
 
 API_KEY = os.getenv("API_KEY", "")
 api_key_header = APIKeyHeader(name="X-API-Key", auto_error=False)
@@ -418,25 +419,25 @@ def search(q: str = Query(min_length=1), db: Session = Depends(get_db)):
 
 
 @app.post("/refresh")
-def refresh_data():
-    update_all_leagues()
-    return {"message": "All leagues refreshed from Transfermarkt"}
+def refresh_data(background_tasks: BackgroundTasks):
+    background_tasks.add_task(update_all_leagues)
+    return {"message": "Data refresh started in background, check back in a few minutes"}
 
 
 @app.post("/enrich-teams")
-def enrich_teams_endpoint():
-    enrich_teams()
-    return {"message": "Team enrichment from TheSportsDB completed"}
+def enrich_teams_endpoint(background_tasks: BackgroundTasks):
+    background_tasks.add_task(enrich_teams)
+    return {"message": "Team enrichment started in background"}
 
 
 @app.post("/sync-sportsdb")
-def sync_sportsdb():
+def sync_sportsdb(background_tasks: BackgroundTasks):
     from sportsdb import update_all
-    update_all()
-    return {"message": "Data synced from TheSportsDB (free & legal)"}
+    background_tasks.add_task(update_all)
+    return {"message": "Data sync from TheSportsDB started in background"}
 
 
 @app.post("/sync-apifootball")
-def sync_apifootball():
-    update_all_from_apifootball()
-    return {"message": "Data synced from API-Football (licensed)"}
+def sync_apifootball(background_tasks: BackgroundTasks):
+    background_tasks.add_task(update_all_from_apifootball)
+    return {"message": "Data sync from API-Football started in background"}
