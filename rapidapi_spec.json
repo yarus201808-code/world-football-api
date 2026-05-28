@@ -1,0 +1,302 @@
+﻿{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "World Football API",
+    "description": "Tüm dünya liglerini, kupalarını ve maçlarını kapsayan futbol API'si. Puan durumu, maç fikstürü, gol krallığı, head-to-head ve daha fazlası.",
+    "version": "1.0.0",
+    "contact": {
+      "name": "World Football API"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://world-football-api-production.up.railway.app",
+      "description": "Production server"
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "summary": "API Info",
+        "description": "API hakkında bilgi ve endpoint listesi",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/leagues": {
+      "get": {
+        "summary": "Tüm ligleri listele",
+        "parameters": [
+          {
+            "name": "continent",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string" },
+            "description": "Kıtaya göre filtrele (Europe, Asia, Africa, etc.)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lig listesi"
+          }
+        }
+      }
+    },
+    "/leagues/{id}": {
+      "get": {
+        "summary": "Lig detayı",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Lig bilgisi" },
+          "404": { "description": "Bulunamadı" }
+        }
+      }
+    },
+    "/standings/{id}": {
+      "get": {
+        "summary": "Puan durumu",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" },
+            "description": "Lig ID"
+          }
+        ],
+        "responses": {
+          "200": { "description": "Puan durumu" }
+        }
+      }
+    },
+    "/teams": {
+      "get": {
+        "summary": "Tüm takımlar",
+        "responses": {
+          "200": { "description": "Takım listesi" }
+        }
+      }
+    },
+    "/teams/{id}": {
+      "get": {
+        "summary": "Takım detayı",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Takım bilgisi" }
+        }
+      }
+    },
+    "/teams/{id}/form": {
+      "get": {
+        "summary": "Takım form grafiği (son 10 maç)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "default": 10 }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Form verisi (W/D/L)" }
+        }
+      }
+    },
+    "/matches": {
+      "get": {
+        "summary": "Maçları listele",
+        "parameters": [
+          {
+            "name": "league_id",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer" }
+          },
+          {
+            "name": "team_id",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer" }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "enum": ["scheduled", "live", "finished"] }
+          },
+          {
+            "name": "season",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "date_from",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "format": "date" }
+          },
+          {
+            "name": "date_to",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "format": "date" }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "default": 50 }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Maç listesi" }
+        }
+      }
+    },
+    "/matches/upcoming": {
+      "get": {
+        "summary": "Yaklaşan maçlar",
+        "parameters": [
+          {
+            "name": "league_id",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer" }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "default": 20 }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Yaklaşan maçlar" }
+        }
+      }
+    },
+    "/matches/live": {
+      "get": {
+        "summary": "Canlı maçlar",
+        "responses": {
+          "200": { "description": "Canlı maçlar" }
+        }
+      }
+    },
+    "/matches/{id}": {
+      "get": {
+        "summary": "Maç detayı",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Maç bilgisi" }
+        }
+      }
+    },
+    "/top-scorers/{id}": {
+      "get": {
+        "summary": "Gol krallığı",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" },
+            "description": "Lig ID"
+          },
+          {
+            "name": "season",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "default": 20 }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Gol kralları" }
+        }
+      }
+    },
+    "/head-to-head/{team1}/{team2}": {
+      "get": {
+        "summary": "İki takım arasındaki maç geçmişi",
+        "parameters": [
+          {
+            "name": "team1",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          },
+          {
+            "name": "team2",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Head-to-head sonuçları" }
+        }
+      }
+    },
+    "/search": {
+      "get": {
+        "summary": "Takım ve lig arama",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Arama sonuçları" }
+        }
+      }
+    },
+    "/sync-sportsdb": {
+      "post": {
+        "summary": "TheSportsDB'den verileri senkronize et (ücretsiz)",
+        "responses": {
+          "200": { "description": "Senkronizasyon başladı" }
+        }
+      }
+    }
+  }
+}
